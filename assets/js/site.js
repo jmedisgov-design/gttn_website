@@ -1,3 +1,4 @@
+/* global CSS, FormData */
 // gttn.global: the mobile menu and the contact form. No cookies, no tracking, no third-party requests.
 (function () {
   var toggle = document.querySelector('.nav-toggle');
@@ -9,58 +10,39 @@
     });
   }
 
-  // Contact form: until a form service is connected (data-endpoint on the form), the message opens in the
-  // visitor's own e-mail program, addressed to the right GTTN mailbox. Nothing is stored by the website.
+  // Contact form: the GTTN app e-mails the message to info@gttn.global. Nothing is stored by the website.
   var form = document.querySelector('form.contact');
   if (!form) return;
   var status = form.querySelector('.form-status');
-  var params = new URLSearchParams(location.search);
-  var topic = params.get('topic');
-  if (topic && form.topic) form.topic.value = topic;
+  var send = form.querySelector('button[type=submit]');
+  var topic = new URLSearchParams(location.search).get('topic');
+  if (topic && form.topic.querySelector('option[value="' + CSS.escape(topic) + '"]'))
+    form.topic.value = topic;
   form.addEventListener('submit', function (ev) {
     ev.preventDefault();
     if (!form.reportValidity()) return;
-    var v = function (n) {
-      return (form[n] && form[n].value ? form[n].value : '').trim();
+    var message = {};
+    new FormData(form).forEach(function (value, name) {
+      message[name] = value;
+    });
+    var failed = function () {
+      status.textContent = 'The message could not be sent. Please write to info@gttn.global.';
     };
-    var to = form.topic.selectedOptions[0].getAttribute('data-to') || form.getAttribute('data-to');
-    var subject = 'GTTN: ' + form.topic.selectedOptions[0].textContent + ' (' + v('organisation') + ')';
-    var body =
-      'Name: ' +
-      v('name') +
-      '\n' +
-      'Organisation: ' +
-      v('organisation') +
-      '\n' +
-      'Role: ' +
-      v('role') +
-      '\n' +
-      'Country: ' +
-      v('country') +
-      '\n' +
-      'E-mail: ' +
-      v('email') +
-      '\n\n' +
-      v('message');
-    var endpoint = form.getAttribute('data-endpoint');
-    if (endpoint) {
-      fetch(endpoint, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json', accept: 'application/json' },
-        body: JSON.stringify({ to: to, subject: subject, body: body, email: v('email') }),
+    send.disabled = true;
+    status.textContent = 'Sending…';
+    fetch(form.getAttribute('data-endpoint'), {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(message),
+    })
+      .then(function (r) {
+        if (!r.ok) return failed();
+        form.reset();
+        status.textContent = 'Thank you. Your message has been sent; we reply within two working days.';
       })
-        .then(function (r) {
-          status.textContent = r.ok
-            ? 'Thank you. Your message has been sent; we reply within two working days.'
-            : 'The message could not be sent. Please e-mail ' + to + ' directly.';
-        })
-        .catch(function () {
-          status.textContent = 'The message could not be sent. Please e-mail ' + to + ' directly.';
-        });
-      return;
-    }
-    location.href =
-      'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
-    status.textContent = 'Your e-mail program should open with the message ready to send to ' + to + '.';
+      .catch(failed)
+      .then(function () {
+        send.disabled = false;
+      });
   });
 })();

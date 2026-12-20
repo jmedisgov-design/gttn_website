@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; form-action 'self' mailto:; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://gttn.onrender.com; font-src 'self'; form-action 'self'; base-uri 'self'; object-src 'none'">
 <!-- No upgrade-insecure-requests in the page: until the host's certificate exists it would block the stylesheet and
      images. HTTPS is enforced by the host instead (GitHub Pages "Enforce HTTPS"; .htaccess on Apache). -->
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -48,15 +48,15 @@
 </div></section>
 <section style="padding-top:12px"><div class="wrap">
   <div class="grid g2" style="align-items:start">
-    <form class="contact" data-to="info@gttn.global" novalidate>
+    <form class="contact" data-endpoint="https://gttn.onrender.com/api/v1/public/contact" novalidate>
       <div class="field"><label for="topic">I would like to</label>
         <select id="topic" name="topic" required>
-          <option value="demo" data-to="info@gttn.global">Request a demo</option>
-          <option value="pilot" data-to="info@gttn.global">Become a design partner</option>
-          <option value="api" data-to="info@gttn.global">Integrate through the API</option>
-          <option value="investor" data-to="info@gttn.global">Investor enquiry</option>
-          <option value="careers" data-to="info@gttn.global">Careers</option>
-          <option value="other" data-to="info@gttn.global">Something else</option>
+          <option value="demo">Request a demo</option>
+          <option value="pilot">Become a design partner</option>
+          <option value="api">Integrate through the API</option>
+          <option value="investor">Investor enquiry</option>
+          <option value="careers">Careers</option>
+          <option value="other">Something else</option>
         </select></div>
       <div class="field"><label for="name">Name</label><input id="name" name="name" autocomplete="name" required></div>
       <div class="field"><label for="email">Work e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
@@ -64,13 +64,14 @@
       <div class="field"><label for="role">Role</label><input id="role" name="role" autocomplete="organization-title"></div>
       <div class="field"><label for="country">Country</label><input id="country" name="country" autocomplete="country-name"></div>
       <div class="field"><label for="message">Message</label><textarea id="message" name="message" required placeholder="The kind of goods, the countries involved, typical deal size, what you would like to verify…"></textarea></div>
+      <div hidden><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="note" style="margin:0">By sending, you agree that GTTN uses these details to reply to you, as described in our <a href="/privacy.html">privacy notice</a>.</p>
       <div><button class="btn btn-primary" type="submit">Send</button></div>
       <p class="form-status" role="status" aria-live="polite"></p>
     </form>
     <div class="card">
       <h3>E-mail us directly</h3>
-      <p><a href="mailto:info@gttn.global">info@gttn.global</a></p>
+      <p><a href="/contact.html">info@gttn.global</a></p>
       <p class="note" style="margin-top:0">For demos, design partnerships, the API, investment, careers and privacy questions.</p>
       <h3 style="margin-top:22px">Already a GTTN user?</h3>
       <p><a class="btn btn-ghost btn-sm" href="/sign-in.html">Sign in</a></p>
@@ -111,7 +112,7 @@
           <li><a href="/sign-in.html">Sign in to GTTN</a></li>
           <li><a href="/contact.html?topic=pilot">Become a design partner</a></li>
           <li><a href="/contact.html?topic=investor">Investor enquiries</a></li>
-          <li><a href="mailto:info@gttn.global">info@gttn.global</a></li>
+          <li><a href="/contact.html">info@gttn.global</a></li>
         </ul>
       </div>
     </div>
@@ -121,6 +122,6 @@
     </div>
   </div>
 </footer>
-<script src="/assets/js/site.js" defer></script>
+<script src="/assets/js/site.js?v=2" defer></script>
 </body>
 </html>
